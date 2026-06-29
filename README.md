@@ -1,14 +1,14 @@
 # Nonlinear Spring–Mass System Simulation
 
-A MATLAB-based numerical simulation of linear and nonlinear damped spring–mass systems using the Fourth-Order Runge–Kutta (RK4) method. This project compares the dynamic response of different spring-damper models through displacement, velocity, and phase-plane analysis.
+A MATLAB-based numerical simulation of linear and nonlinear damped spring–mass systems using the Fourth-Order Runge–Kutta (RK4) method. The project compares the dynamic response of different spring–mass models through displacement, velocity, and phase-plane analysis.
 
 ---
 
 ## Overview
 
-Mechanical systems often exhibit nonlinear behavior due to nonlinear restoring forces and damping effects. Analytical solutions for such systems are generally difficult or impossible to obtain, making numerical methods essential.
+Spring–mass systems are widely used to study the dynamic behavior of mechanical systems. While linear models are suitable for small displacements, many real-world systems exhibit nonlinear stiffness and damping characteristics.
 
-This project solves the governing equations of motion for three different spring–mass systems and compares their dynamic behavior over time.
+This project numerically solves and compares three different spring–mass models using the classical Fourth-Order Runge–Kutta (RK4) method.
 
 ---
 
@@ -16,86 +16,69 @@ This project solves the governing equations of motion for three different spring
 
 The nonlinear spring–mass system is governed by
 
-\[
-m\frac{d^2x}{dt^2}
-+
-a\left|\frac{dx}{dt}\right|\frac{dx}{dt}
-+
-bx^3
-=
-0
-\]
+```
+m(d²x/dt²) + a|dx/dt|(dx/dt) + bx³ = 0
+```
 
 where
 
-- Mass, **m = 2 kg**
-- Nonlinear damping coefficient, **a = 5 N/(m/s)²**
-- Cubic spring constant, **b = 8 N/m³**
+| Parameter | Value |
+|-----------|------:|
+| Mass (m) | 2 kg |
+| Nonlinear damping coefficient (a) | 5 N/(m/s)² |
+| Cubic spring constant (b) | 8 N/m³ |
 
-Initial Conditions
+### Initial Conditions
 
-- Initial displacement = **0.5 m**
-- Initial velocity = **1 m/s**
+| Quantity | Value |
+|----------|------:|
+| Initial displacement | 0.5 m |
+| Initial velocity | 1 m/s |
 
-Simulation interval
+Simulation time:
 
-- **0 ≤ t ≤ 8 s**
+```
+0 ≤ t ≤ 8 s
+```
 
 ---
 
 ## Cases Studied
 
-### Case A — Linear System
+### Case A – Linear System
 
-\[
-m\frac{d^2x}{dt^2}
-+
-2\frac{dx}{dt}
-+
-5x
-=
-0
-\]
+```
+m(d²x/dt²) + 2(dx/dt) + 5x = 0
+```
 
 ---
 
-### Case B — Nonlinear Spring
+### Case B – Nonlinear Spring
 
-\[
-m\frac{d^2x}{dt^2}
-+
-2\frac{dx}{dt}
-+
-bx^3
-=
-0
-\]
+```
+m(d²x/dt²) + 2(dx/dt) + bx³ = 0
+```
 
 ---
 
-### Case C — Fully Nonlinear System
+### Case C – Fully Nonlinear System
 
-\[
-m\frac{d^2x}{dt^2}
-+
-a\left|\frac{dx}{dt}\right|\frac{dx}{dt}
-+
-bx^3
-=
-0
-\]
+```
+m(d²x/dt²) + a|dx/dt|(dx/dt) + bx³ = 0
+```
 
 ---
 
 ## Numerical Method
 
-The coupled first-order differential equations are solved using the **Fourth-Order Runge–Kutta (RK4)** method.
+The governing second-order differential equation is converted into two coupled first-order differential equations and solved using the **Fourth-Order Runge–Kutta (RK4)** method.
 
-Simulation parameters
+**Simulation Parameters**
 
-- Time step: **0.01 s**
-- Solver: Classical RK4
-- Programming Language: **MATLAB**
+- Numerical Method: Fourth-Order Runge–Kutta (RK4)
+- Programming Language: MATLAB
+- Time Step: 0.01 s
+- Simulation Duration: 8 s
 
 ---
 
@@ -103,13 +86,13 @@ Simulation parameters
 
 ### Displacement vs Time
 
-![Displacement](images/displacementVStime.png)
+![Displacement vs Time](images/displacementVStime.png)
 
 ---
 
 ### Velocity vs Time
 
-![Velocity](images/velocityVStime.png)
+![Velocity vs Time](images/velocityVStime.png)
 
 ---
 
@@ -121,21 +104,21 @@ Simulation parameters
 
 ## Observations
 
-- The **linear system** exhibits damped oscillations with a relatively predictable decay.
-- Introducing a **cubic spring** changes the oscillation characteristics due to nonlinear stiffness.
-- The **fully nonlinear model** includes both nonlinear stiffness and quadratic air damping, resulting in a different rate of energy dissipation and altered system dynamics.
-- The phase-plane trajectories illustrate how each system gradually converges toward equilibrium while following distinct paths.
+- The **linear system** exhibits damped oscillations with a predictable decay.
+- The **nonlinear spring model** modifies the oscillation pattern because the restoring force depends on the cube of displacement.
+- The **fully nonlinear model** introduces quadratic air damping, resulting in faster energy dissipation at higher velocities.
+- The phase-plane plots illustrate how all systems gradually converge toward equilibrium while following different trajectories.
 
 ---
 
 ## Project Structure
 
 ```
-Spring-Mass-System-Simulation/
+Nonlinear-Spring-Mass-System-Simulation/
 │
-├── spring_mass.m
 ├── README.md
-├── report.pdf
+├── spring_mass.m
+├── Nonlinear_Spring_Mass_System_Report.pdf
 └── images/
     ├── displacementVStime.png
     ├── velocityVStime.png
@@ -146,10 +129,10 @@ Spring-Mass-System-Simulation/
 
 ## How to Run
 
-1. Clone the repository.
+1. Clone the repository
 
 ```bash
-git clone https://github.com/Ujjwal-1267/Spring-Mass-System-Simulation.git
+git clone https://github.com/Ujjwal-1267/Nonlinear-Spring-Mass-System-Simulation.git
 ```
 
 2. Open MATLAB.
@@ -162,36 +145,37 @@ git clone https://github.com/Ujjwal-1267/Spring-Mass-System-Simulation.git
 spring_mass
 ```
 
-The program automatically generates
+The script automatically generates:
 
 - Displacement vs Time
 - Velocity vs Time
-- Phase Plane plots
+- Phase Plane
 
 ---
 
 ## Concepts Used
 
-- Ordinary Differential Equations (ODEs)
-- Numerical Integration
-- Fourth-Order Runge–Kutta (RK4)
-- Nonlinear Dynamics
-- Quadratic Damping
-- Cubic Spring Model
-- Phase Plane Analysis
 - MATLAB Programming
+- Numerical Methods
+- Fourth-Order Runge–Kutta (RK4)
+- Ordinary Differential Equations (ODEs)
+- Nonlinear Dynamics
+- Mechanical Vibrations
+- Cubic Spring Model
+- Quadratic Air Damping
+- Phase Plane Analysis
 
 ---
 
 ## Future Improvements
 
-Possible extensions include
+Potential extensions include:
 
 - Variable time-step integration
 - Energy analysis of the system
 - Comparison with Euler and RK2 methods
 - Parameter sensitivity analysis
-- Interactive simulation using MATLAB App Designer
+- Interactive MATLAB App Designer interface
 
 ---
 
@@ -199,4 +183,6 @@ Possible extensions include
 
 **Ujjwal Arora**
 
-Chemical Engineering, IIT Ropar
+Department of Chemical Engineering
+
+Indian Institute of Technology Ropar
